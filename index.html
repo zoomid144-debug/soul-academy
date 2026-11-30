@@ -4872,31 +4872,32 @@ img, video, iframe { max-width: 100%; }
 }
 
 
-/* 2026-11-30 | 모바일 메인 포스터 확대: 화면 중앙을 크게 보여줍니다.
-   PC(769px 이상)는 기존 1920×900 비율 및 배치 그대로 유지.
-   768px 이하에서는 가로형 포스터 양쪽 일부가 잘릴 수 있습니다. */
+/* 2026-11-30 | 모바일 메인 포스터 전체 표시 (잘림 방지)
+   모바일에서 cover와 고정 높이 사용 시 좌우 문구가 잘리는 문제 해결.
+   원본 1920 x 900 비율을 유지하며 화면 너비에 정확히 맞춥니다. */
 @media (max-width: 768px) {
   section.hero.soul-hero {
     display: block !important;
     position: relative !important;
     width: 100% !important;
-    height: clamp(340px, 100vw, 540px) !important;
-    min-height: 340px !important;
-    max-height: 540px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
     aspect-ratio: auto !important;
-    overflow: hidden !important;
+    overflow: visible !important;
     padding: 0 !important;
     margin: 0 !important;
   }
   section.hero.soul-hero > img.soul-hero-banner {
     display: block !important;
+    position: static !important;
     width: 100% !important;
-    max-width: none !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    max-height: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
     aspect-ratio: auto !important;
-    object-fit: cover !important;
+    object-fit: contain !important;
     object-position: center center !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -5122,7 +5123,7 @@ img, video, iframe { max-width: 100%; }
     ========================== -->
     <section class="hero soul-hero" id="home" aria-label="소울아카데미 메인 배너">
       <!-- 저장소 루트의 포스터.jpg를 메인 배너로 표시합니다. -->
-      <img class="soul-hero-banner" src="포스터.jpg?v=20261130-mobile-large" width="1920" height="900" decoding="async" fetchpriority="high"
+      <img class="soul-hero-banner" src="포스터.jpg?v=20261130-mobile-full" width="1920" height="900" decoding="async" fetchpriority="high"
            alt="소울아카데미 메인 포스터">
     </section>
 
