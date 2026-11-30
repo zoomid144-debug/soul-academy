@@ -4825,6 +4825,38 @@ img, video, iframe { max-width: 100%; }
   transform: none !important;
 }
 
+
+/* 2026-11-30 | 정사각형 포스터가 PC 화면을 과도하게 차지하지 않도록 높이 제한.
+   원본 전체를 보여 주며(잘림 없음), 화면 크기에 따라 자연스럽게 축소합니다. */
+.hero.soul-hero {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: clamp(300px, 43vw, 600px) !important;
+  max-height: 600px !important;
+  min-height: 0 !important;
+  background: #f8f1f4 !important;
+  overflow: hidden !important;
+}
+.hero.soul-hero > img.soul-hero-banner {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: 0 auto !important;
+}
+@media (max-width: 700px) {
+  .hero.soul-hero {
+    height: min(100vw, 440px) !important;
+    max-height: 440px !important;
+  }
+}
+
 </style>
 
 
@@ -4987,7 +5019,7 @@ img, video, iframe { max-width: 100%; }
     ========================== -->
     <section class="hero soul-hero" id="home" aria-label="소울아카데미 메인 배너">
       <!-- 저장소 루트의 포스터.jpg를 메인 배너로 표시합니다. -->
-      <img class="soul-hero-banner" src="포스터.jpg?v=20261130-hero" width="1920" height="900" decoding="async" fetchpriority="high"
+      <img class="soul-hero-banner" src="포스터.jpg?v=20261130-compact" width="1254" height="1254" decoding="async" fetchpriority="high"
            alt="소울아카데미 메인 포스터">
     </section>
 
