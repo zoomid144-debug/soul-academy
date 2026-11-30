@@ -4961,6 +4961,46 @@ img, video, iframe { max-width: 100%; }
   }
 }
 
+
+/* PC와 모바일에 서로 다른 포스터 이미지 표시: PC 1920×900 / 모바일 1:1 */
+section.hero.soul-hero > picture.soul-hero-picture {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+section.hero.soul-hero > picture.soul-hero-picture > img.soul-hero-banner {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  transform: none !important;
+}
+@media (max-width: 768px) {
+  section.hero.soul-hero > picture.soul-hero-picture {
+    aspect-ratio: 1 / 1 !important;
+  }
+  section.hero.soul-hero > picture.soul-hero-picture > img.soul-hero-banner {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: contain !important;
+  }
+}
+
 </style>
 
 
@@ -5122,9 +5162,12 @@ img, video, iframe { max-width: 100%; }
          2. 메인 슬라이드
     ========================== -->
     <section class="hero soul-hero" id="home" aria-label="소울아카데미 메인 배너">
-      <!-- 저장소 루트의 포스터.jpg를 메인 배너로 표시합니다. -->
-      <img class="soul-hero-banner" src="포스터.jpg?v=20261130-mobile-full" width="1920" height="900" decoding="async" fetchpriority="high"
-           alt="소울아카데미 메인 포스터">
+      <!-- PC: 포스터.jpg (1920×900) / 모바일: 포스터_모바일.jpg (1:1) -->
+      <picture class="soul-hero-picture">
+        <source media="(max-width: 768px)" srcset="포스터_모바일.jpg?v=20261130-square">
+        <img class="soul-hero-banner" src="포스터.jpg?v=20261130-desktop" width="1920" height="900"
+             decoding="async" fetchpriority="high" alt="소울아카데미 메인 포스터">
+      </picture>
     </section>
 
 
