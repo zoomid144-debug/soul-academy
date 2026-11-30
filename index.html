@@ -4871,6 +4871,39 @@ img, video, iframe { max-width: 100%; }
   }
 }
 
+
+/* 2026-11-30 | 모바일 메인 포스터 확대: 화면 중앙을 크게 보여줍니다.
+   PC(769px 이상)는 기존 1920×900 비율 및 배치 그대로 유지.
+   768px 이하에서는 가로형 포스터 양쪽 일부가 잘릴 수 있습니다. */
+@media (max-width: 768px) {
+  section.hero.soul-hero {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: clamp(340px, 100vw, 540px) !important;
+    min-height: 340px !important;
+    max-height: 540px !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  section.hero.soul-hero > img.soul-hero-banner {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+}
+
 </style>
 
 
@@ -5033,7 +5066,7 @@ img, video, iframe { max-width: 100%; }
     ========================== -->
     <section class="hero soul-hero" id="home" aria-label="소울아카데미 메인 배너">
       <!-- 저장소 루트의 포스터.jpg를 메인 배너로 표시합니다. -->
-      <img class="soul-hero-banner" src="포스터.jpg?v=20261130-wide-1920x900" width="1920" height="900" decoding="async" fetchpriority="high"
+      <img class="soul-hero-banner" src="포스터.jpg?v=20261130-mobile-large" width="1920" height="900" decoding="async" fetchpriority="high"
            alt="소울아카데미 메인 포스터">
     </section>
 
@@ -5502,9 +5535,9 @@ img, video, iframe { max-width: 100%; }
           인문학 · 바이블 클래스
         </p>
 
-        <!-- 김도현 대표 강사 사진: images 폴더의 김도현.jpg 사용 -->
+        <!-- 김도현 대표 강사 사진: 저장소 루트의 김도현.jpg 사용 (새 사진 캐시 갱신) -->
         <div class="main-instructor-photo-frame">
-          <img src="김도현.jpg" alt="김도현 강사 사진" loading="lazy">
+          <img src="김도현.jpg?v=20261130-new-photo" alt="김도현 강사 사진" loading="lazy" decoding="async">
         </div>
 
         <!-- 주요 경력 -->
