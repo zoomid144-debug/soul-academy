@@ -4962,42 +4962,45 @@ img, video, iframe { max-width: 100%; }
 }
 
 
-/* PC와 모바일에 서로 다른 포스터 이미지 표시: PC 1920×900 / 모바일 1:1 */
-section.hero.soul-hero > picture.soul-hero-picture {
+/* PC/모바일 독립 포스터: PC는 가로형, 모바일은 세로형 이미지를 별도 사용 */
+.hero.soul-hero > picture.soul-hero-picture {
   display: block !important;
-  position: static !important;
   width: 100% !important;
-  max-width: 100% !important;
   height: auto !important;
+  max-width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
+  line-height: 0 !important;
   overflow: hidden !important;
 }
-section.hero.soul-hero > picture.soul-hero-picture > img.soul-hero-banner {
+.hero.soul-hero > picture.soul-hero-picture > img.soul-hero-banner {
   display: block !important;
   position: static !important;
   width: 100% !important;
-  max-width: 100% !important;
   height: auto !important;
+  max-width: 100% !important;
   min-height: 0 !important;
   max-height: none !important;
-  aspect-ratio: auto !important;
   object-fit: contain !important;
   object-position: center center !important;
+  aspect-ratio: auto !important;
+  transform: none !important;
   margin: 0 !important;
   padding: 0 !important;
-  border: 0 !important;
-  transform: none !important;
 }
 @media (max-width: 768px) {
-  section.hero.soul-hero > picture.soul-hero-picture {
-    aspect-ratio: 1 / 1 !important;
+  section.hero.soul-hero {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
   }
+  section.hero.soul-hero > picture.soul-hero-picture,
   section.hero.soul-hero > picture.soul-hero-picture > img.soul-hero-banner {
     width: 100% !important;
-    height: 100% !important;
-    aspect-ratio: 1 / 1 !important;
-    object-fit: contain !important;
+    height: auto !important;
+    max-height: none !important;
   }
 }
 
@@ -5162,11 +5165,11 @@ section.hero.soul-hero > picture.soul-hero-picture > img.soul-hero-banner {
          2. 메인 슬라이드
     ========================== -->
     <section class="hero soul-hero" id="home" aria-label="소울아카데미 메인 배너">
-      <!-- PC: 포스터.jpg (1920×900) / 모바일: 포스터_모바일.jpg (1:1) -->
+      <!-- PC용(가로형) / 휴대폰용(세로형) 포스터를 기기에 따라 자동 선택 -->
       <picture class="soul-hero-picture">
-        <source media="(max-width: 768px)" srcset="포스터_모바일.jpg?v=20261130-square">
+        <source media="(max-width: 768px)" srcset="포스터_모바일.jpg?v=20261130-portrait">
         <img class="soul-hero-banner" src="포스터.jpg?v=20261130-desktop" width="1920" height="900"
-             decoding="async" fetchpriority="high" alt="소울아카데미 메인 포스터">
+             decoding="async" fetchpriority="high" alt="소울아카데미 나를 마주하다 메인 포스터">
       </picture>
     </section>
 
